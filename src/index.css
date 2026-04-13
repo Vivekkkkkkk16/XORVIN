@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 3%;
+    --foreground: 0 0% 92%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 92%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 92%;
+    --primary: 0 0% 92%;
+    --primary-foreground: 0 0% 3%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 70%;
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 220 60% 50%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 0 0% 12%;
+    --input: 0 0% 12%;
+    --ring: 0 0% 30%;
+    --radius: 0.5rem;
+
+    --gradient-subtle: radial-gradient(ellipse 80% 60% at 50% 0%, hsl(220 40% 12%) 0%, hsl(0 0% 3%) 70%);
+    --gradient-glow: radial-gradient(circle at 50% 50%, hsl(var(--theme-accent-hue, 220) var(--theme-accent-sat, 60%) 20% / 0.25) 0%, transparent 60%);
+
+    --font-display: 'DM Serif Display', serif;
+    --font-body: 'Outfit', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+
+    --theme-bg-r: 8;
+    --theme-bg-g: 8;
+    --theme-bg-b: 14;
+    --theme-orb1: hsl(225 70% 38%);
+    --theme-orb2: hsl(260 50% 32%);
+    --theme-orb3: hsl(200 60% 28%);
+    --theme-accent-hue: 225;
+    --theme-accent-sat: 60%;
+    --scroll-white-progress: 0;
+
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 92%;
+    --sidebar-primary: 0 0% 92%;
+    --sidebar-primary-foreground: 0 0% 3%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 92%;
+    --sidebar-border: 0 0% 12%;
+    --sidebar-ring: 0 0% 30%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html {
+    scroll-behavior: smooth;
+    width: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+    width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
+  img, video, svg { max-width: 100%; height: auto; }
+}
+
+@layer components {
+  .theme-bg {
+    background-color: rgb(var(--theme-bg-r), var(--theme-bg-g), var(--theme-bg-b));
+    transition: background-color 0ms linear;
+  }
+
+  .scroll-white-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: white;
+    opacity: var(--scroll-white-progress);
+  }
+
+  .gradient-bg { background: var(--gradient-subtle); }
+  .gradient-glow { background: var(--gradient-glow); }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(0 0% 55%) 100%);
+  }
+
+  .text-gradient-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      hsl(var(--theme-accent-hue, 220) var(--theme-accent-sat, 60%) 80%) 0%,
+      hsl(0 0% 92%) 100%
+    );
+  }
+
+  .line-reveal { @apply relative overflow-hidden; }
+  .line-reveal::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-px bg-foreground/20;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .line-reveal:hover::after { transform: scaleX(1); }
+
+  .diff-beginner { color: rgb(52 211 153 / 0.7); border-color: rgb(52 211 153 / 0.3); }
+  .diff-intermediate { color: rgb(251 191 36 / 0.7); border-color: rgb(251 191 36 / 0.3); }
+  .diff-advanced { color: rgb(251 113 133 / 0.7); border-color: rgb(251 113 133 / 0.3); }
+
+  /* Mobile: prevent any element from causing horizontal scroll */
+  .overflow-x-clip-safe {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+}
